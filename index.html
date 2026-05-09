@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Knowledge Tree - MVP</title>
+  <style>
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background:#0b1220; color:#e5e7eb; }
+    .wrap { display:grid; grid-template-columns: 1fr 320px; height:100vh; }
+    canvas { width: 100%; height: 100%; display:block; background: radial-gradient(circle at 50% 80%, #172554 0%, #0b1220 55%); }
+    .panel { border-left:1px solid #334155; padding:16px; background:#0f172a; overflow:auto; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:#1e293b; color:#93c5fd; }
+    h2 { margin:8px 0 12px; }
+    .tips { font-size:13px; color:#94a3b8; line-height:1.5; }
+    ul { padding-left:18px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="tree"></canvas>
+  <aside class="panel">
+    <span class="badge">最小可运行版</span>
+    <h2 id="title">AI 树干（基础）</h2>
+    <p id="desc">从底部开始，沿着发光纹理向上移动鼠标，解锁知识节点。</p>
+    <h3>已解锁节点</h3>
+    <ul id="unlocked"></ul>
+    <p class="tips">交互说明：
+      <br>1) 鼠标靠近主干路径会自动吸附。
+      <br>2) 节点按先后顺序解锁。
+      <br>3) 点击节点可查看说明。
+    </p>
+  </aside>
+</div>
+<script>
+const canvas = document.getElementById('tree');
+const ctx = canvas.getContext('2d');
+const titleEl = document.getElementById('title');
+const descEl = document.getElementById('desc');
+const unlockedEl = document.getElementById('unlocked');
+
+const nodes = [
+  { id:'root', y:0.88, x:0.50, name:'AI Foundations', desc:'数学、概率、线代、Python、数据处理', unlocked:true },
+  { id:'ml', y:0.72, x:0.48, name:'Core AI/ML', desc:'监督/无监督、深度学习基础', unlocked:false },
+  { id:'llm', y:0.56, x:0.54, name:'LLM & GenAI', desc:'Transformer、Prompt、RAG、评估', unlocked:false },
+  { id:'eng', y:0.40, x:0.46, name:'AI Engineering', desc:'训练、部署、可观测性、MLOps', unlocked:false },
+  { id:'str', y:0.24, x:0.52, name:'Frontier & Strategy', desc:'多模态、Agent、治理与战略', unlocked:false },
+];
+let mouse = {x:0,y:0};
+
+function resize(){ canvas.width = canvas.clientWidth * devicePixelRatio; canvas.height = canvas.clientHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+window.addEventListener('resize', resize); resize();
+
+function toPx(n){ return ({x:n.x*canvas.clientWidth, y:n.y*canvas.clientHeight}); }
+
+function unlockProgress(){
+  const threshold = 24;
+  for(let i=1;i<nodes.length;i++){
+    if(nodes[i-1].unlocked && !nodes[i].unlocked){
+      const p = toPx(nodes[i]);
+      if(Math.hypot(mouse.x-p.x, mouse.y-p.y) < threshold) nodes[i].unlocked = true;
+      break;
+    }
+  }
+}
+
+function nearestPointOnTrunk(y){
+  return { x: canvas.clientWidth * (0.5 + Math.sin(y*0.018)*0.04), y };
+}
+
+canvas.addEventListener('mousemove', (e)=>{
+  const r=canvas.getBoundingClientRect();
+  const raw={x:e.clientX-r.left,y:e.clientY-r.top};
+  const snap=nearestPointOnTrunk(raw.y);
+  mouse = (Math.hypot(raw.x-snap.x, raw.y-snap.y)<40) ? snap : raw;
+  unlockProgress();
+});
+
+canvas.addEventListener('click', ()=>{
+  let hit=null;
+  for(const n of nodes){
+    const p = toPx(n);
+    if(Math.hypot(mouse.x-p.x,mouse.y-p.y)<16 && n.unlocked) hit=n;
+  }
+  if(hit){ titleEl.textContent = hit.name; descEl.textContent = hit.desc; }
+});
+
+function renderSide(){
+  unlockedEl.innerHTML='';
+  nodes.filter(n=>n.unlocked).forEach(n=>{ const li=document.createElement('li'); li.textContent=n.name; unlockedEl.appendChild(li); });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);
+  // trunk
+  ctx.beginPath();
+  for(let y=canvas.clientHeight*0.9;y>canvas.clientHeight*0.18;y-=8){
+    const p=nearestPointOnTrunk(y);
+    if(y===canvas.clientHeight*0.9) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+  }
+  ctx.strokeStyle='#60a5fa'; ctx.lineWidth=10; ctx.globalAlpha=0.25; ctx.stroke();
+  ctx.globalAlpha=1;
+
+  // nodes + branches
+  nodes.forEach((n,i)=>{
+    const p=toPx(n);
+    if(i>0){
+      const prev=toPx(nodes[i-1]);
+      ctx.beginPath(); ctx.moveTo(prev.x,prev.y); ctx.lineTo(p.x,p.y);
+      ctx.strokeStyle=n.unlocked?'#22d3ee':'#334155'; ctx.lineWidth=3; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(p.x,p.y,10,0,Math.PI*2);
+    ctx.fillStyle=n.unlocked?'#34d399':'#475569'; ctx.fill();
+  });
+
+  // cursor glow
+  ctx.beginPath(); ctx.arc(mouse.x,mouse.y,7,0,Math.PI*2); ctx.fillStyle='#fde68a'; ctx.fill();
+  renderSide();
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
