@@ -1,3 +1,139 @@
 # AI Knowledge Tree
 
 My AI learning system.
+
+## Website Creation Steps (Long-term Knowledge Tree)
+
+1. **Clarify long-term vision and interaction metaphor**
+   - Define the tree as a lifelong learning map, with **AI fundamentals as roots/trunk** and advanced domains as upper branches.
+   - Confirm core interaction: the cursor follows visible "grain/vein" paths upward, step by step, to guide progressive learning.
+   - Define target outcomes for users at each level (awareness, understanding, application, creation).
+
+2. **Design the knowledge architecture (taxonomy first, content later)**
+   - Build a hierarchical structure from bottom to top:
+     - Level 0: AI Core Foundations (math, data, algorithms, computing)
+     - Level 1: Model Fundamentals (ML, DL, NLP/CV basics)
+     - Level 2: Engineering & Tools (training, deployment, evaluation, MLOps)
+     - Level 3: Applied AI Domains (agents, multimodal, industry use-cases)
+     - Level 4: Strategy & Frontier (research trends, governance, product strategy)
+   - For each node, define: prerequisites, learning goals, milestones, and links to adjacent nodes.
+
+3. **Map the visual tree grammar**
+   - Convert taxonomy into visual rules:
+     - Roots = prerequisites
+     - Trunk = universal core knowledge
+     - Main branches = major disciplines
+     - Twigs/leaves = specific topics/projects
+   - Set style constraints: color coding by category, branch thickness by importance, glow by mastery level.
+
+4. **Define interaction flow and progression logic**
+   - Mouse path should snap to branch texture/veins.
+   - Unlock mechanism: next node opens only after prerequisite nodes are complete.
+   - Add micro-interactions: hover preview, click to expand, breadcrumb trail, progress pulse.
+   - Define “upward journey” mode: guided path for focused learning goals.
+
+5. **Design data model for maintainable growth**
+   - Create structured node schema (id, level, title, category, parent, prerequisites, resources, status).
+   - Separate content from rendering so tree visuals can evolve without rewriting knowledge content.
+   - Plan versioning so the tree can be updated quarterly as AI evolves.
+
+6. **Prototype information architecture before full UI build**
+   - Start with a low-fidelity map (JSON + simple graph view).
+   - Validate whether classification is understandable and progression is intuitive.
+   - Revise branch grouping before committing to polished visual assets.
+
+7. **Build MVP website interaction layer**
+   - Implement core tree rendering and path-following cursor logic.
+   - Add node panel (goal, summary, prerequisites, learning tasks).
+   - Include progress tracking and saved state.
+
+8. **Integrate content in phased releases**
+   - Phase A: Core AI foundations (root + trunk).
+   - Phase B: Major branches (ML engineering, LLMs, multimodal, agents).
+   - Phase C: Advanced canopy (research frontier + strategic thinking).
+   - Keep each phase shippable with clear completion criteria.
+
+9. **Add personalization and adaptive pathways**
+   - Allow users to select role goals (researcher, engineer, product, founder).
+   - Suggest optimized branch sequences based on current level.
+   - Highlight skipped prerequisites and recovery paths.
+
+10. **Establish long-term governance**
+   - Define update cadence (monthly curation, quarterly restructuring).
+   - Track node quality (clarity, relevance, completion rates).
+   - Maintain a changelog so the tree remains trustworthy over years.
+
+## Suggested Knowledge Categories (Initial Draft)
+
+- **A. Foundations**: math, probability, linear algebra, optimization, Python, data handling.
+- **B. Core AI/ML**: supervised/unsupervised learning, deep learning architecture basics.
+- **C. LLM & Generative AI**: transformers, prompting, RAG, finetuning, evaluation.
+- **D. AI Engineering**: pipelines, serving, observability, testing, cost/performance.
+- **E. AI Productization**: UX for AI, experimentation, metrics, feedback loops.
+- **F. AI Ethics & Governance**: safety, privacy, bias, policy, compliance.
+- **G. Frontier & Strategy**: agents, multimodal systems, research literacy, long-term bets.
+
+## Add-on: Claude & Codex Practical Methodology Layer (You Requested)
+
+### Why include this layer
+- Yes, this should be included. If your tree is for actual execution, model-specific workflow is more practical than concept-only theory.
+- Recommendation: place this as a **parallel "Tool Method" branch** connected to C/D/E categories.
+
+### H. Claude Methodology (How to use, how to land)
+
+1. **Prompt Architecture**
+   - Task + context + constraints + output format + acceptance criteria.
+   - Separate "must-do" and "must-not-do" rules.
+
+2. **Long-context Reading Workflow**
+   - First ask for evidence extraction (key quotes/sections), then synthesis, then action plan.
+   - Force citation of source sections to reduce hallucination.
+
+3. **Iterative Collaboration Pattern**
+   - Round 1: draft answer/solution.
+   - Round 2: self-critique against rubric.
+   - Round 3: revise with explicit delta list.
+
+4. **Agent/Tool Use Pattern**
+   - Define when Claude should call tools, when to stop, and when to ask for missing input.
+   - Add fallback logic for failed tool calls.
+
+5. **Landing Scenarios**
+   - Research synthesis, requirement decomposition, writing structured specs, prompt library design.
+
+### I. Codex Methodology (How to use, how to land)
+
+1. **Task Spec for Coding Agent**
+   - Objective, repo scope, constraints, test commands, done definition.
+   - Require file-level change summary and risk notes.
+
+2. **Execution Loop**
+   - Plan -> edit -> run checks -> inspect diffs -> refine.
+   - Keep small commits and validate each unit.
+
+3. **Quality Gate Pattern**
+   - Must run lint/test/build before commit.
+   - Explicitly classify failures: env limitation vs code defect.
+
+4. **Codebase Navigation Protocol**
+   - Read AGENTS/README first.
+   - Search before edit; avoid broad destructive changes.
+   - Document assumptions when requirements are ambiguous.
+
+5. **Landing Scenarios**
+   - Legacy refactor, bugfix with reproduction steps, doc-to-code implementation, automation scripts.
+
+### Claude/Codex Joint Node: Real-world Delivery Chain
+- Discovery (Claude) -> Architecture (Claude + human) -> Implementation (Codex) -> Verification (Codex + human) -> Knowledge capture (Claude).
+- Every project node should include:
+  - "What Claude does"
+  - "What Codex does"
+  - "Human review checkpoints"
+
+## Next Planning Output (Before Coding)
+
+- Detailed node list per category (minimum 3 levels deep).
+- Prerequisite graph for all first-phase nodes.
+- UI wireframe for tree navigation and node detail panel.
+- Technical architecture options (frontend rendering + data store).
+- Claude/Codex playbook templates (prompt template, coding task template, review checklist).
